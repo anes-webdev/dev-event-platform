@@ -1,0 +1,7 @@
+allowBuilds:
+  sharp: true
+  unrs-resolver: true
+# Explicitly allow these specific dependencies to run build scripts
+onlyBuiltDependencies:
+  - sharp
+  - unrs-resolver
