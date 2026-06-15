@@ -61,3 +61,19 @@ export const POST = async (req: NextRequest) => {
     });
   }
 };
+
+export const GET = async () => {
+  try {
+    await connectDB();
+    const events = await Event.find().sort({ createdAt: -1 });
+    return NextResponse.json(
+      events,
+      { status: 200 },
+    );
+  } catch (e) {
+    return NextResponse.json(
+      { message: "Event fetching failed", error: e },
+      { status: 500 },
+    );
+  }
+};
