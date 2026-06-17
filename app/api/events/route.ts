@@ -28,6 +28,9 @@ export const POST = async (req: NextRequest) => {
       );
     }
 
+    const tags = JSON.parse(formData.get("tags") as string);
+    const agenda = JSON.parse(formData.get("agenda") as string);
+
     // Store image in cloudinary and get image url:
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
@@ -45,7 +48,12 @@ export const POST = async (req: NextRequest) => {
 
     event.image = (uploadResult as { secure_url: string }).secure_url;
 
-    const createdEvent = await Event.create(event);
+    const createdEvent = await Event.create({
+      ...event,
+      tags,
+      agenda,
+    });
+
     return NextResponse.json(
       {
         message: "Event created successfully",
@@ -66,10 +74,7 @@ export const GET = async () => {
   try {
     await connectDB();
     const events = await Event.find().sort({ createdAt: -1 });
-    return NextResponse.json(
-      events,
-      { status: 200 },
-    );
+    return NextResponse.json(events, { status: 200 });
   } catch (e) {
     return NextResponse.json(
       { message: "Event fetching failed", error: e },
